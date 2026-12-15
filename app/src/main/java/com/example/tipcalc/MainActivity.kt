@@ -106,6 +106,13 @@ fun TipCalcScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth()
         )
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("0")
+            Text("25")
+        }
         Spacer(modifier = Modifier.height(16.dp))
 
         Row(
@@ -137,7 +144,27 @@ fun TipCalcScreen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = {}, // логика в коммите 4
+            onClick = {
+                val bill = billInput.replace(',', '.').toDoubleOrNull()
+                val dishes = dishesInput.toIntOrNull()
+
+                if (bill == null || bill <= 0.0) {
+                    resultText = "Ошибка: введите корректную сумму счёта"
+                } else if (dishes == null || dishes <= 0) {
+                    resultText = "Ошибка: введите корректное количество блюд"
+                } else {
+                    val discountAmount = bill * discountPercent / 100.0
+                    val billAfterDiscount = bill - discountAmount
+                    val tipAmount = billAfterDiscount * tipPercent / 100.0
+                    val total = billAfterDiscount + tipAmount
+
+                    resultText = buildString {
+                        append("Скидка ($discountPercent%): ${"%.2f".format(discountAmount)}\n")
+                        append("Чаевые (${tipPercent.toInt()}%): ${"%.2f".format(tipAmount)}\n")
+                        append("Итого: ${"%.2f".format(total)}")
+                    }
+                }
+            },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Рассчитать")
