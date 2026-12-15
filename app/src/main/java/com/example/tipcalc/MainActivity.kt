@@ -59,7 +59,10 @@ fun TipCalcScreen(modifier: Modifier = Modifier) {
 
             TextField(
                 value = billInput,
-                onValueChange = { billInput = it },
+                onValueChange = {
+                    billInput = it
+                    resultText = ""
+                },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.width(140.dp)
@@ -81,6 +84,7 @@ fun TipCalcScreen(modifier: Modifier = Modifier) {
                 value = dishesInput,
                 onValueChange = { value ->
                     dishesInput = value
+                    resultText = ""
                     val dishes = value.toIntOrNull()
                     discountPercent = when {
                         dishes == null || dishes <= 0 -> 0
@@ -101,7 +105,9 @@ fun TipCalcScreen(modifier: Modifier = Modifier) {
         Text("Чаевые:")
         Slider(
             value = tipPercent,
-            onValueChange = { tipPercent = it },
+            onValueChange = {
+                tipPercent = it
+                resultText = ""},
             valueRange = 0f..25f,
             modifier = Modifier.fillMaxWidth()
         )
